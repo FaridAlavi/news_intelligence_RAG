@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-news"
+version = "1.0.0"
+description = "Time- and category-aware News Intelligence RAG service powered by PostgreSQL + pgvector and Ollama."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "huggingface_hub>=2.0.0",
+    "numpy>=2.0.0",
+    "ollama>=0.4.0",
+    "openai>=3.55.1",
+    "pgvector>=0.3.0",
+    "psycopg[binary]>=3.2.0",
+    "pyarrow>=17.0.0",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.0",
+    "sentence-transformers>=3.0.0",
+    "tokenizers>=0.20.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_news = ["static/*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Intelligence RAG</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .status-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .status-pill.degraded {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .docs-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .docs-link:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    /* Search Card */
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .query-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .query-input {
+      flex: 1;
+      font-size: 1rem;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .query-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .samples {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .samples-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-right: 2px;
+    }
+
+    .sample-chip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-chip:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    /* Loading & Error Banners */
+    .loading-panel {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+      font-size: 0.9rem;
+    }
+
+    /* Result Section */
+    .result-section {
+      display: none;
+      margin-top: 22px;
+    }
+
+    .answer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-card.abstained {
+      border-color: var(--warn-border);
+      background: #fffdf7;
+    }
+
+    .telemetry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.grounded {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .badge.abstain-badge {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .answer-body {
+      font-size: 1.03rem;
+      color: var(--text);
+      line-height: 1.72;
+      white-space: pre-wrap;
+    }
+
+    .cite-ref {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 0 5px;
+      margin: 0 1px;
+      text-decoration: none;
+      vertical-align: baseline;
+    }
+
+    .cite-ref:hover {
+      background: #dbeafe;
+    }
+
+    /* Citations List */
+    .citations-wrapper {
+      margin-top: 18px;
+    }
+
+    .citations-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin: 0 0 10px;
+    }
+
+    .citations-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .citation-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .citation-card:target,
+    .citation-card:hover {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .citation-num {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-top: 2px;
+    }
+
+    .citation-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .citation-title {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.4;
+    }
+
+    .citation-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .citation-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .query-form {
+        flex-direction: column;
+      }
+      .submit-btn {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>News Intelligence RAG</h1>
+        <p>Timestamped BBC News Archive (May – July 2024) · Metadata-Filtered Vector Search + Reranking</p>
+      </div>
+      <div class="header-right">
+        <div id="healthPill" class="status-pill" title="Checking backend status...">
+          <span class="dot"></span>
+          <span id="healthText">Checking service...</span>
+        </div>
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener">API /docs ↗</a>
+      </div>
+    </header>
+
+    <section class="search-card">
+      <form id="queryForm" class="query-form">
+        <input
+          id="questionInput"
+          class="query-input"
+          type="text"
+          aria-label="News question"
+          placeholder="Ask a time- or topic-specific question about the news..."
+          autocomplete="off"
+          required
+        />
+        <button id="submitBtn" class="submit-btn" type="submit">Ask Archive</button>
+      </form>
+
+      <div class="samples">
+        <span class="samples-label">Try:</span>
+        <button type="button" class="sample-chip" data-q="What did central banks announce about interest rates in June 2024?">
+          June 2024 interest rates
+        </button>
+        <button type="button" class="sample-chip" data-q="Who won the UK general election in July 2024?">
+          July 2024 UK election
+        </button>
+        <button type="button" class="sample-chip" data-q="What happened with the Boeing Starliner astronauts on the ISS?">
+          Boeing Starliner ISS
+        </button>
+        <button type="button" class="sample-chip" data-q="What is the population of SpaceX's Mars colony in 2024?">
+          Mars colony (abstention test)
+        </button>
+      </div>
+    </section>
+
+    <div id="loadingPanel" class="loading-panel">
+      <div class="spinner"></div>
+      <span>Extracting filters, searching pgvector, reranking top-20 chunks, and generating cited answer...</span>
+    </div>
+
+    <div id="errorBanner" class="error-banner"></div>
+
+    <section id="resultSection" class="result-section">
+      <div id="answerCard" class="answer-card">
+        <div id="telemetryRow" class="telemetry-row"></div>
+        <div id="answerBody" class="answer-body"></div>
+      </div>
+
+      <div id="citationsWrapper" class="citations-wrapper">
+        <h2 class="citations-heading">Verified Source Citations</h2>
+        <div id="citationsGrid" class="citations-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const healthPill = document.getElementById("healthPill");
+    const healthText = document.getElementById("healthText");
+    const queryForm = document.getElementById("queryForm");
+    const questionInput = document.getElementById("questionInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const loadingPanel = document.getElementById("loadingPanel");
+    const errorBanner = document.getElementById("errorBanner");
+    const resultSection = document.getElementById("resultSection");
+    const answerCard = document.getElementById("answerCard");
+    const telemetryRow = document.getElementById("telemetryRow");
+    const answerBody = document.getElementById("answerBody");
+    const citationsWrapper = document.getElementById("citationsWrapper");
+    const citationsGrid = document.getElementById("citationsGrid");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function linkifyCitations(escapedAnswer) {
+      return escapedAnswer.replace(/\[(\d+)\]/g, '<a class="cite-ref" href="#cite-$1">[$1]</a>');
+    }
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        if (data.status === "ok") {
+          healthPill.className = "status-pill ok";
+          healthText.textContent =
+            `${Number(data.article_count).toLocaleString()} articles · ${data.ollama_model}`;
+          healthPill.title = `PostgreSQL + pgvector ${data.pgvector_version} (${Number(data.chunk_count).toLocaleString()} chunks)`;
+        } else {
+          healthPill.className = "status-pill degraded";
+          healthText.textContent = "Degraded (check DB/Ollama)";
+          healthPill.title = data.detail || "Backend service degraded";
+        }
+      } catch (err) {
+        healthPill.className = "status-pill degraded";
+        healthText.textContent = "API offline";
+      }
+    }
+
+    function renderResult(data) {
+      const badges = [];
+      if (data.abstained) {
+        answerCard.className = "answer-card abstained";
+        const reason = data.abstention_reason ? ` (${escapeHtml(data.abstention_reason)})` : "";
+        badges.push(`<span class="badge abstain-badge">Abstained${reason}</span>`);
+      } else {
+        answerCard.className = "answer-card";
+        badges.push(`<span class="badge grounded">Grounded Answer</span>`);
+      }
+
+      const af = data.applied_filters || {};
+      const dateLabel =
+        af.start_date || af.end_date
+          ? `${escapeHtml(af.start_date || "…")} → ${escapeHtml(af.end_date || "…")}`
+          : "All dates";
+      const catLabel = af.category ? escapeHtml(af.category) : "All categories";
+      badges.push(`<span class="badge">Dates: ${dateLabel}</span>`);
+      badges.push(`<span class="badge">Category: ${catLabel}</span>`);
+
+      if (typeof data.latency_ms === "number") {
+        badges.push(`<span class="badge">${(data.latency_ms / 1000).toFixed(2)}s</span>`);
+      }
+
+      telemetryRow.innerHTML = badges.join("");
+      answerBody.innerHTML = linkifyCitations(escapeHtml(data.answer || ""));
+
+      const citations = Array.isArray(data.citations) ? data.citations : [];
+      if (citations.length > 0) {
+        citationsGrid.innerHTML = citations
+          .map((c) => {
+            const safeUrl = escapeHtml(c.url || "#");
+            const safeTitle = escapeHtml(c.title || "Untitled Article");
+            const safeDate = escapeHtml(c.published_at || "");
+            const safeCat = escapeHtml(c.category || "");
+            return `
+              <div class="citation-card" id="cite-${Number(c.id)}">
+                <span class="citation-num">[${Number(c.id)}]</span>
+                <div class="citation-meta">
+                  <a class="citation-title" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
+                    ${safeTitle} ↗
+                  </a>
+                  <div class="citation-sub">
+                    <span>Published: ${safeDate}</span>
+                    <span class="cat-pill">${safeCat}</span>
+                    <span>${safeUrl}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+        citationsWrapper.style.display = "block";
+      } else {
+        citationsGrid.innerHTML = "";
+        citationsWrapper.style.display = "none";
+      }
+
+      resultSection.style.display = "block";
+    }
+
+    async function runQuery(question) {
+      const trimmed = question.trim();
+      if (!trimmed) return;
+
+      submitBtn.disabled = true;
+      errorBanner.style.display = "none";
+      resultSection.style.display = "none";
+      loadingPanel.style.display = "flex";
+
+      try {
+        const res = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: trimmed }),
+        });
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.detail || `HTTP ${res.status}`);
+        }
+        renderResult(payload);
+      } catch (err) {
+        errorBanner.textContent = `Request failed: ${err.message || err}`;
+        errorBanner.style.display = "block";
+      } finally {
+        loadingPanel.style.display = "none";
+        submitBtn.disabled = false;
+      }
+    }
+
+    queryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runQuery(questionInput.value);
+    });
+
+    document.querySelectorAll(".sample-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.getAttribute("data-q") || "";
+        questionInput.value = q;
+        runQuery(q);
+      });
+    });
+
+    refreshHealth();
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,31 @@
+# Data artifacts (ignore raw/processed datasets, but track data/eval benchmarks)
+data/*
+!data/eval/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python bytecode, caches & packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# IDEs & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

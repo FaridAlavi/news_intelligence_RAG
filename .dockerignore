@@ -1,0 +1,33 @@
+# Git & IDE metadata
+.git
+.gitignore
+.idea
+.vscode
+
+# Local datasets (stored in PostgreSQL volume at runtime, not needed in API image)
+data/
+
+# Local virtual environments & caches
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Host environment files (configured via docker-compose.yml at runtime)
+.env
+.env.*
+
+# Offline CLI scripts, tests, demo media & markdown docs not needed in the API runtime image
+demo/
+tests/
+scripts/
+*.md
+

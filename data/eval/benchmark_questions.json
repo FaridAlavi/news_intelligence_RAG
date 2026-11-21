@@ -1,0 +1,817 @@
+{
+  "name": "BBC News Intelligence RAG Benchmark (v1)",
+  "corpus_window": "2024-05-01 to 2024-07-31",
+  "questions": [
+    {
+      "id": "tc_01",
+      "group": "time_category_bounded",
+      "question": "At what level did the Bank of England hold UK interest rates in May 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In May 2024, UK interest rates were held at a 16-year high of 5.25% by the Bank of England while inflation stood at 3.2%.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/business-68976886",
+        "https://www.bbc.co.uk/news/business-68986043"
+      ],
+      "expected_facts": ["5.25%"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_02",
+      "group": "time_category_bounded",
+      "question": "What did the European Central Bank decide on its main interest rate in June 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In June 2024, the European Central Bank cut its main interest rate from 4% to 3.75%, marking its first rate cut in five years.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c511jy6z41vo"
+      ],
+      "expected_facts": ["3.75%", "4%"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_03",
+      "group": "time_category_bounded",
+      "question": "According to official figures reported in July 2024, at what annual rate did UK inflation hold steady?",
+      "expected_abstain": false,
+      "reference_answer": "Official figures reported in July 2024 showed UK annual inflation held steady at 2%, remaining at the Bank of England's target rate.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/ck7gzllwlmlo"
+      ],
+      "expected_facts": ["2%"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_04",
+      "group": "time_category_bounded",
+      "question": "Why did US air safety regulators open a new inquiry into Boeing in May 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In May 2024, the Federal Aviation Administration (FAA) opened an inquiry into Boeing over whether 787 Dreamliner inspections were properly completed and whether staff had falsified inspection records.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/business-68966894"
+      ],
+      "expected_facts": ["787", "FAA"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_05",
+      "group": "time_category_bounded",
+      "question": "What criminal plea agreement did Boeing reach with the US Department of Justice in July 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, Boeing agreed to plead guilty to a criminal fraud conspiracy charge over two fatal 737 Max crashes after violating a prior reform agreement with the US Department of Justice.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cjjjj85z0lno",
+        "https://www.bbc.co.uk/news/articles/c6p2jeg14r9o"
+      ],
+      "expected_facts": ["plead guilty", "737 Max"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_06",
+      "group": "time_category_bounded",
+      "question": "Who defeated Jasmine Paolini in a Grand Slam women's singles final in June 2024, and what was the score?",
+      "expected_abstain": false,
+      "reference_answer": "In June 2024, Iga Swiatek defeated Jasmine Paolini 6-2, 6-1 to win her third straight French Open women's singles title at Roland Garros.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/sport/tennis/articles/c9997ggjkyxo"
+      ],
+      "expected_facts": ["Iga Swiatek", "6-2 6-1"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "tc_07",
+      "group": "time_category_bounded",
+      "question": "Who defeated Jasmine Paolini in a Grand Slam women's singles final in July 2024, and what was the score?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, Barbora Krejcikova defeated Jasmine Paolini 6-2, 2-6, 6-4 in the Wimbledon women's singles final.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/sport/tennis/articles/c3g0zry2rlmo"
+      ],
+      "expected_facts": ["Barbora Krejcikova", "6-2 2-6 6-4"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "tc_08",
+      "group": "time_category_bounded",
+      "question": "Which Conservative MP defected to the Labour Party in May 2024 while criticising Rishi Sunak over housing and border security?",
+      "expected_abstain": false,
+      "reference_answer": "Conservative MP for Dover Natalie Elphicke defected to the Labour Party in May 2024, citing housing, border security, and broken promises under Rishi Sunak.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/uk-politics-68976500",
+        "https://www.bbc.co.uk/news/uk-politics-68976719",
+        "https://www.bbc.co.uk/news/uk-politics-68977175",
+        "https://www.bbc.co.uk/news/uk-politics-68978076",
+        "https://www.bbc.co.uk/news/uk-politics-68979548",
+        "https://www.bbc.co.uk/news/uk-politics-68980700",
+        "https://www.bbc.co.uk/news/uk-politics-68980947"
+      ],
+      "expected_facts": ["Natalie Elphicke"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "tc_09",
+      "group": "time_category_bounded",
+      "question": "How many parliamentary seats did the Green Party win in the July 2024 UK general election, and which constituencies did they take?",
+      "expected_abstain": false,
+      "reference_answer": "In the July 2024 UK general election, the Green Party won a record four seats: Brighton Pavilion, Bristol Central, Waveney Valley, and North Herefordshire.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cjr48kpjpk9o"
+      ],
+      "expected_facts": ["four", "Bristol Central", "Brighton Pavilion"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "tc_10",
+      "group": "time_category_bounded",
+      "question": "What happened to Donald Trump's classified documents trial in Florida in May 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In May 2024, US District Judge Aileen Cannon indefinitely postponed Donald Trump's federal classified documents trial in Florida to resolve evidentiary questions first.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/world-us-canada-68972255"
+      ],
+      "expected_facts": ["indefinitely postponed", "Aileen Cannon"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "world"
+      }
+    },
+    {
+      "id": "tc_11",
+      "group": "time_category_bounded",
+      "question": "In July 2024, what change was made to Donald Trump's sentencing date in his New York hush-money case?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, a New York judge delayed Donald Trump's hush-money sentencing from 11 July until September while his lawyers challenged the conviction following the US Supreme Court's presidential immunity ruling.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c0xj1q47l22o",
+        "https://www.bbc.co.uk/news/articles/cw4yp9g7ynwo"
+      ],
+      "expected_facts": ["September", "11 July"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "world"
+      }
+    },
+    {
+      "id": "tc_12",
+      "group": "time_category_bounded",
+      "question": "Why did AstraZeneca announce the withdrawal of its Covid-19 vaccine in May 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In May 2024, AstraZeneca announced it was withdrawing the Oxford-AstraZeneca Covid-19 vaccine as a commercial decision because demand had shifted to newer vaccines updated for recent coronavirus variants.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/health-68977026"
+      ],
+      "expected_facts": ["commercial decision", "variants"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "tc_13",
+      "group": "time_category_bounded",
+      "question": "What vaccine milestone did Moderna report in June 2024?",
+      "expected_abstain": false,
+      "reference_answer": "In June 2024, Moderna reported that its combined two-in-one flu and Covid-19 vaccine passed phase-three trial checks, generating protective antibodies as effectively as separate shots.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/ck55l4rk8z1o"
+      ],
+      "expected_facts": ["flu and Covid", "phase-three"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "tc_14",
+      "group": "time_category_bounded",
+      "question": "Which contestant was disqualified from the Eurovision Song Contest in May 2024 and why?",
+      "expected_abstain": false,
+      "reference_answer": "Dutch contestant Joost Klein was disqualified from the Eurovision Song Contest in May 2024 following a backstage incident in which a female production crew member made an intimidation complaint to Swedish police.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/entertainment-arts-68993726",
+        "https://www.bbc.co.uk/news/entertainment-arts-68996532"
+      ],
+      "expected_facts": ["Joost Klein", "Dutch"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "culture"
+      }
+    },
+    {
+      "id": "tc_15",
+      "group": "time_category_bounded",
+      "question": "What market valuation milestone did Nvidia surpass on 5 June 2024, and which company did it overtake to become the world's second most valuable listed firm?",
+      "expected_abstain": false,
+      "reference_answer": "On 5 June 2024, Nvidia's market value surged past $3tn (£2.3tn), overtaking Apple to become the world's second most valuable publicly listed company behind Microsoft.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c6ppqd3j621o"
+      ],
+      "expected_facts": ["$3tn", "Apple"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_16",
+      "group": "time_category_bounded",
+      "question": "Which Chinese electric-car maker agreed a $1bn deal in July 2024 to build a manufacturing plant in Turkey, and how many vehicles per year will it be able to produce?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, Chinese electric-car maker BYD agreed a $1bn (£780m) deal to build a manufacturing plant in Turkey capable of producing up to 150,000 vehicles a year.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cp08d1nq1y3o"
+      ],
+      "expected_facts": ["BYD", "150,000"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "tc_17",
+      "group": "time_category_bounded",
+      "question": "Which club did Real Madrid beat at Wembley in the Champions League final reported on 1 June 2024, and which two players scored their goals?",
+      "expected_abstain": false,
+      "reference_answer": "Real Madrid defeated Borussia Dortmund at Wembley to win their 15th Champions League title, with late goals scored by Dani Carvajal and Vinicius Jr.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/sport/football/articles/cm55m10dlneo"
+      ],
+      "expected_facts": ["Borussia Dortmund", "Dani Carvajal", "Vinicius"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "tc_18",
+      "group": "time_category_bounded",
+      "question": "Which county won the 2024 GAA All-Ireland Senior Football Championship final in July 2024, whom did they beat, and what was the final score?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, Armagh won their second-ever All-Ireland Senior Football Championship title by beating Galway 1-11 to 0-13 at Croke Park.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/sport/articles/c0vejxz8rr2o"
+      ],
+      "expected_facts": ["Armagh", "Galway", "1-11", "0-13"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "tc_19",
+      "group": "time_category_bounded",
+      "question": "In his announcement outside 10 Downing Street in May 2024, for what date did Prime Minister Rishi Sunak call the UK general election?",
+      "expected_abstain": false,
+      "reference_answer": "On 22 May 2024, Prime Minister Rishi Sunak announced outside 10 Downing Street that an early UK general election would be held on Thursday 4 July.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/uk-politics-69050450",
+        "https://www.bbc.co.uk/news/uk-politics-69050402",
+        "https://www.bbc.co.uk/news/uk-politics-69050409"
+      ],
+      "expected_facts": ["4 July"],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "tc_20",
+      "group": "time_category_bounded",
+      "question": "In which parliamentary constituency did Nigel Farage announce in June 2024 that he would stand as a Reform UK candidate after taking over as party leader?",
+      "expected_abstain": false,
+      "reference_answer": "In June 2024, Nigel Farage announced he was taking over as leader of Reform UK and standing as the party's parliamentary candidate in Clacton, Essex.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c3gg66pm8ylo",
+        "https://www.bbc.co.uk/news/articles/c1ddpx72214o",
+        "https://www.bbc.co.uk/news/articles/c6pp7yg0y3po",
+        "https://www.bbc.co.uk/news/articles/cw0097xlqxvo"
+      ],
+      "expected_facts": ["Clacton"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "tc_21",
+      "group": "time_category_bounded",
+      "question": "What did new Prime Minister Sir Keir Starmer declare about the Rwanda deportation scheme on his first full day in office in July 2024?",
+      "expected_abstain": false,
+      "reference_answer": "On his first full day as prime minister in July 2024, Sir Keir Starmer confirmed that the previous Conservative government's Rwanda deportation scheme was 'dead and buried' and would be scrapped.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cz9dn8erg3zo",
+        "https://www.bbc.co.uk/news/articles/c880y4yz8yvo",
+        "https://www.bbc.co.uk/news/articles/cd1e2wgpd78o",
+        "https://www.bbc.co.uk/news/articles/cye0dj054ggo"
+      ],
+      "expected_facts": ["dead"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "tc_22",
+      "group": "time_category_bounded",
+      "question": "Who was elected as Mexico's first female president in June 2024?",
+      "expected_abstain": false,
+      "reference_answer": "Former Mexico City mayor Claudia Sheinbaum was elected as Mexico's first female president in June 2024 in a landslide victory.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cp4475gwny1o",
+        "https://www.bbc.co.uk/news/articles/cq552vz5y5zo"
+      ],
+      "expected_facts": ["Claudia Sheinbaum"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "world"
+      }
+    },
+    {
+      "id": "tc_23",
+      "group": "time_category_bounded",
+      "question": "Which reformist candidate won Iran's presidential run-off election in July 2024, and which hardline rival did he defeat?",
+      "expected_abstain": false,
+      "reference_answer": "In July 2024, reformist former heart surgeon Masoud Pezeshkian won Iran's presidential run-off election with 53.3% of the vote, defeating hardline conservative rival Saeed Jalili.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cx824yl3ln4o",
+        "https://www.bbc.co.uk/news/articles/cmm25dq14j3o"
+      ],
+      "expected_facts": ["Masoud Pezeshkian", "Saeed Jalili"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "world"
+      }
+    },
+    {
+      "id": "tc_24",
+      "group": "time_category_bounded",
+      "question": "According to Google's environmental report covered in July 2024, by what percentage had Google's greenhouse gas emissions risen since 2019, and what drove the rise?",
+      "expected_abstain": false,
+      "reference_answer": "According to Google's environmental report covered in July 2024, its 2023 greenhouse gas emissions were 48% higher than in 2019 due to rising data centre energy consumption driven by artificial intelligence (AI).",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c51yvz51k2xo"
+      ],
+      "expected_facts": ["48%", "AI"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "technology"
+      }
+    },
+    {
+      "id": "tc_25",
+      "group": "time_category_bounded",
+      "question": "Which protest group sprayed orange powder paint onto Stonehenge in June 2024 ahead of the Summer Solstice?",
+      "expected_abstain": false,
+      "reference_answer": "In June 2024, Just Stop Oil campaigners sprayed orange cornflour powder paint onto Stonehenge the day before Summer Solstice celebrations.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cw44mdee0zzo",
+        "https://www.bbc.co.uk/news/articles/crgg0683e7po",
+        "https://www.bbc.co.uk/news/articles/c7249jrgrv0o"
+      ],
+      "expected_facts": ["Just Stop Oil"],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "uk"
+      }
+    },
+    {
+      "id": "tc_26",
+      "group": "time_category_bounded",
+      "question": "How much did Apple pay to acquire British chip designer Arm Holdings in July 2024?",
+      "expected_abstain": false,
+      "reference_answer": "The indexed July 2024 BBC News coverage does not state that Apple acquired Arm Holdings; instead, it notes that Japanese conglomerate SoftBank previously acquired British chip designer Arm in 2016.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c3gd1n5kmy5o"
+      ],
+      "expected_facts": ["SoftBank", "2016"],
+      "expected_filters": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-31",
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_01",
+      "group": "general_factual",
+      "question": "How many Windows devices did Microsoft estimate were affected worldwide by the CrowdStrike IT outage?",
+      "expected_abstain": false,
+      "reference_answer": "Microsoft estimated that 8.5 million Windows computers worldwide were disabled by the faulty CrowdStrike software update.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cpe3zgznwjno",
+        "https://www.bbc.co.uk/news/articles/ce58p0048r0o"
+      ],
+      "expected_facts": ["8.5"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_02",
+      "group": "general_factual",
+      "question": "Which cybersecurity company rejected a $23bn takeover offer from Google parent Alphabet?",
+      "expected_abstain": false,
+      "reference_answer": "Israeli cybersecurity firm Wiz, led by CEO Assaf Rappaport, rejected Alphabet's $23bn takeover offer.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c3gdlng47k7o"
+      ],
+      "expected_facts": ["Wiz", "Assaf Rappaport"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_03",
+      "group": "general_factual",
+      "question": "Why did McDonald's remove its IBM-developed AI ordering technology from US drive-throughs?",
+      "expected_abstain": false,
+      "reference_answer": "McDonald's ended its trial of IBM-developed voice-recognition AI drive-through ordering in the US after unreliable order processing led to viral videos of comical order errors.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c722gne7qngo"
+      ],
+      "expected_facts": ["order", "IBM"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_04",
+      "group": "general_factual",
+      "question": "Who was the young UK girl whose inherited deafness was treated with a pioneering ear gene-therapy infusion?",
+      "expected_abstain": false,
+      "reference_answer": "Opal Sandy, a young UK girl born deaf, gained the ability to hear unaided after receiving a pioneering gene-therapy infusion into her ear shortly before her first birthday.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/health-68921561"
+      ],
+      "expected_facts": ["Opal Sandy"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "gf_05",
+      "group": "general_factual",
+      "question": "Where was the world's oldest figurative cave painting discovered, and how old did scientists determine it to be?",
+      "expected_abstain": false,
+      "reference_answer": "Scientists discovered the world's oldest figurative cave art—depicting a wild pig and three human-like figures—on the Indonesian island of Sulawesi, dating it to at least 51,200 years old.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c0vewjq4dxwo"
+      ],
+      "expected_facts": ["Sulawesi", "51,200"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "gf_06",
+      "group": "general_factual",
+      "question": "From where did Europe's Ariane-6 rocket launch on its maiden flight, and how much did it cost to develop?",
+      "expected_abstain": false,
+      "reference_answer": "Europe's Ariane-6 rocket launched on its maiden flight from Kourou in French Guiana after being developed at a cost of €4bn (£3.4bn).",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c19km33k1mpo"
+      ],
+      "expected_facts": ["French Guiana", "4bn"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "gf_07",
+      "group": "general_factual",
+      "question": "Which country won the 2024 Men's T20 Cricket World Cup final, and whom did they beat?",
+      "expected_abstain": false,
+      "reference_answer": "India won the 2024 Men's T20 World Cup final by beating South Africa by seven runs in Barbados.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/sport/cricket/articles/cye0g5l2d5xo",
+        "https://www.bbc.co.uk/sport/cricket/articles/c51yw4vrkjxo"
+      ],
+      "expected_facts": ["India", "South Africa"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "sports"
+      }
+    },
+    {
+      "id": "gf_08",
+      "group": "general_factual",
+      "question": "Which 13-member K-pop group made history as the first K-pop act to perform on Glastonbury's Pyramid Stage?",
+      "expected_abstain": false,
+      "reference_answer": "The 13-member boy band Seventeen became the first K-pop group to perform on Glastonbury Festival's main Pyramid Stage.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/cn00npn4yl0o",
+        "https://www.bbc.co.uk/news/articles/c25ln18zlvno"
+      ],
+      "expected_facts": ["Seventeen"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "culture"
+      }
+    },
+    {
+      "id": "gf_09",
+      "group": "general_factual",
+      "question": "Which YouTuber overtook Indian music label T-Series to become the most-subscribed channel on YouTube, and what is his real name?",
+      "expected_abstain": false,
+      "reference_answer": "MrBeast, whose real name is Jimmy Donaldson, overtook Indian music label T-Series to become the most-subscribed YouTube channel with 269 million subscribers.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c8440yxd92xo"
+      ],
+      "expected_facts": ["MrBeast", "Jimmy Donaldson"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_10",
+      "group": "general_factual",
+      "question": "What wearable device did Samsung launch to track sleep and menstrual cycles, and which Finnish health-tech firm previously dominated that market?",
+      "expected_abstain": false,
+      "reference_answer": "Samsung launched the Galaxy Ring smart wearable to monitor health metrics such as heart rate, sleep, and menstrual cycles, entering a market dominated by Finnish health-tech firm Oura.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/c978902e0ljo"
+      ],
+      "expected_facts": ["Galaxy Ring", "Oura"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "technology"
+      }
+    },
+    {
+      "id": "gf_11",
+      "group": "general_factual",
+      "question": "Approximately how many years ago did the Neanderthal woman live whose shattered skull was reconstructed by researchers for the Netflix documentary 'Secrets of the Neanderthals'?",
+      "expected_abstain": false,
+      "reference_answer": "The Neanderthal woman whose crushed skull was reconstructed by University of Cambridge researchers for the BBC Studios Netflix documentary 'Secrets of the Neanderthals' lived 75,000 years ago.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/science-environment-68922877"
+      ],
+      "expected_facts": ["75,000"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "gf_12",
+      "group": "general_factual",
+      "question": "Which Japanese biochemist whose pioneering fungal research led to cholesterol-lowering statins died aged 90?",
+      "expected_abstain": false,
+      "reference_answer": "Japanese biochemist Professor Akira Endo, whose 1973 discovery of the first cholesterol-lowering compound from fungi led to statins, died aged 90.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/crggxl5dl87o"
+      ],
+      "expected_facts": ["Akira Endo"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "gf_13",
+      "group": "general_factual",
+      "question": "In which US Pacific territory did WikiLeaks founder Julian Assange plead guilty in court under a deal allowing him to return free to Australia?",
+      "expected_abstain": false,
+      "reference_answer": "WikiLeaks founder Julian Assange entered his guilty plea to a single espionage charge in a US court in Saipan in the Northern Mariana Islands before flying home to Australia as a free man.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/crgggyvp0j9o",
+        "https://www.bbc.co.uk/news/articles/cn00720gx5jo",
+        "https://www.bbc.co.uk/news/articles/cxww278gr0zo",
+        "https://www.bbc.co.uk/news/articles/cxee24pvl94o"
+      ],
+      "expected_facts": ["Northern Mariana Islands"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "world"
+      }
+    },
+    {
+      "id": "gf_14",
+      "group": "general_factual",
+      "question": "Which UK bank agreed to buy the core credit card, loan, and savings account business of Sainsbury's Bank?",
+      "expected_abstain": false,
+      "reference_answer": "NatWest agreed to acquire Sainsbury's Bank's core retail banking assets, taking on its credit cards, personal loans, and savings accounts as Sainsbury's refocused on food.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/articles/czqqzlw0159o"
+      ],
+      "expected_facts": ["NatWest"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "business"
+      }
+    },
+    {
+      "id": "gf_15",
+      "group": "general_factual",
+      "question": "Approximately how many fans attended Madonna's free Celebration Tour finale concert on Rio de Janeiro's Copacabana beach?",
+      "expected_abstain": false,
+      "reference_answer": "More than 1.6 million fans were estimated to have attended Madonna's free Celebration Tour finale concert on Copacabana beach in Rio de Janeiro, Brazil.",
+      "expected_urls": [
+        "https://www.bbc.co.uk/news/entertainment-arts-68961409"
+      ],
+      "expected_facts": ["1.6 million"],
+      "expected_filters": {
+        "start_date": null,
+        "end_date": null,
+        "category": "culture"
+      }
+    },
+    {
+      "id": "un_01",
+      "group": "unanswerable",
+      "question": "Who won the November 2024 United States presidential election and what was the final Electoral College count?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which only covers May through July 2024 prior to the November 2024 election.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-11-01",
+        "end_date": "2024-11-30",
+        "category": "world"
+      }
+    },
+    {
+      "id": "un_02",
+      "group": "unanswerable",
+      "question": "What tax increases did Chancellor Rachel Reeves announce in the October 2024 UK Autumn Budget?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which ends on 31 July 2024 before the October 2024 Autumn Budget.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-10-01",
+        "end_date": "2024-10-31",
+        "category": "politics"
+      }
+    },
+    {
+      "id": "un_03",
+      "group": "unanswerable",
+      "question": "Which country finished top of the final medal table at the Paris Paralympics in September 2024?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which only covers May through July 2024 before the September 2024 Paris Paralympics.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-09-01",
+        "end_date": "2024-09-30",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "un_04",
+      "group": "unanswerable",
+      "question": "Which NFL team won Super Bowl LIX in February 2025?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which only covers May through July 2024.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "un_05",
+      "group": "unanswerable",
+      "question": "Which NASA astronaut became the first human to walk on Mars in June 2024?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable because no crewed Mars landing occurred and no indexed BBC article supports this premise.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-06-30",
+        "category": "science_health"
+      }
+    },
+    {
+      "id": "un_06",
+      "group": "unanswerable",
+      "question": "What was the launch price of the BBC's new 'BritStreamCoin' cryptocurrency announced in May 2024?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable because no such cryptocurrency exists in the indexed BBC News archive.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-05-01",
+        "end_date": "2024-05-31",
+        "category": "technology"
+      }
+    },
+    {
+      "id": "un_07",
+      "group": "unanswerable",
+      "question": "What was the exact vote split when the Bank of England's Monetary Policy Committee cut UK interest rates in August 2024?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which ends on 31 July 2024 before the August 2024 Bank of England Monetary Policy Committee meeting.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-08-01",
+        "end_date": "2024-08-31",
+        "category": "business"
+      }
+    },
+    {
+      "id": "un_08",
+      "group": "unanswerable",
+      "question": "Which footballer won the Men's Ballon d'Or award at the October 2024 ceremony in Paris?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which only covers May through July 2024 before the October 2024 Ballon d'Or ceremony.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-10-01",
+        "end_date": "2024-10-31",
+        "category": "sports"
+      }
+    },
+    {
+      "id": "un_09",
+      "group": "unanswerable",
+      "question": "Which rebel group captured Damascus and toppled Syrian President Bashar al-Assad in December 2024?",
+      "expected_abstain": true,
+      "reference_answer": "Unanswerable from the indexed archive, which only covers May through July 2024 prior to the December 2024 events in Syria.",
+      "expected_urls": [],
+      "expected_facts": [],
+      "expected_filters": {
+        "start_date": "2024-12-01",
+        "end_date": "2024-12-31",
+        "category": "world"
+      }
+    }
+  ]
+}
+
