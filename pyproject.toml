@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "rag-news"
 version = "1.0.0"
 description = "Time- and category-aware News Intelligence RAG service powered by PostgreSQL + pgvector and Ollama."
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

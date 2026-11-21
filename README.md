@@ -253,3 +253,10 @@ python scripts/evaluate_rag.py --judge-provider ollama
 # Run the full pytest test suite
 pytest -v
 ```
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
